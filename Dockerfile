@@ -1,4 +1,4 @@
-FROM ghcr.io/radiorabe/s2i-python:3.4.4@sha256:16aba71b85c5d048a1abb368236a85e758ae8b2e099eb59e0aa6873f8d532826 AS build
+FROM ghcr.io/radiorabe/s2i-python:3.5.1@sha256:f5f8ae65aec9220ceee8d2a76be698e9fe40da73ccb920afb60def9ae91e335a AS build
 
 COPY ./ /opt/app-root/src
 
@@ -7,7 +7,7 @@ RUN    cd /opt/app-root/src \
     && python -mbuild
 
 
-FROM ghcr.io/radiorabe/python-minimal:3.3.4@sha256:595d5e42983954707aab8526b7ec39b12d8946a5567869defa9a35abdc139f79 AS app
+FROM ghcr.io/radiorabe/python-minimal:3.4.1@sha256:dbca9d6a92553bbca3a9627ac93685d189692e287a9daa579b73b2fbd2f67130 AS app
 
 COPY --from=build /opt/app-root/src/dist/*.whl /tmp/dist/
 
